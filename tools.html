@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free SEO Tools — Rankeminence</title>
+  <meta name="description" content="No signup. Check a domain, a keyword or a draft and get a straight answer across twelve free SEO tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="page-shell">
+    <!-- 1. HEADER & NAV -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark" aria-label="Rankeminence home">
+          <span class="brand-swatch" aria-hidden="true"></span>
+          <span class="brand-name">Rankeminence</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="primary-nav-list">
+            <li><a href="index.html" class="primary-nav-link">Home</a></li>
+            <li><a href="services.html" class="primary-nav-link">Services</a></li>
+            <li><a href="index.html#case-studies" class="primary-nav-link">Portfolio</a></li>
+            <li><a href="blog.html" class="primary-nav-link">Blog</a></li>
+            <li><a href="tools.html" aria-current="page" class="primary-nav-link">Tools</a></li>
+            <li><a href="index.html#process" class="primary-nav-link">About</a></li>
+            <li><a href="#final-cta" class="primary-nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="services.html#final-cta" class="btn-primary header-cta">Free SEO audit</a>
+          <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav-drawer" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+          <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+          <li><a href="index.html#case-studies" class="mobile-nav-link">Portfolio</a></li>
+          <li><a href="blog.html" class="mobile-nav-link">Blog</a></li>
+          <li><a href="tools.html" aria-current="page" class="mobile-nav-link">Tools</a></li>
+          <li><a href="index.html#process" class="mobile-nav-link">About</a></li>
+          <li><a href="#final-cta" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-main">
+
+      <!-- 1. COMPACT HERO -->
+      <section class="container tools-hero" aria-labelledby="tools-hero-title">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span class="t-mono-sm" style="color: var(--ink-muted);">
+            <a href="index.html" style="text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px;">Home</a> / Tools
+          </span>
+          <h1 id="tools-hero-title" class="t-headline-lg">
+            Twelve <mark class="mark-highlight">free</mark> SEO tools.
+          </h1>
+          <p class="t-body-md" style="color: var(--ink-85);">
+            No signup. Check a domain, a keyword or a draft and get a straight answer.
+          </p>
+        </div>
+
+        <div class="tools-controls-bar">
+          <div class="tools-search-wrap">
+            <input id="tool-search" type="search" aria-label="Search tools" placeholder="Search tools, e.g. backlink" class="field-input">
+          </div>
+
+          <div role="tablist" aria-label="Filter tools by category" class="tools-filter-row">
+            <button type="button" data-filter="all" class="filter-chip is-active" aria-selected="true">All 12</button>
+            <button type="button" data-filter="keywords" class="filter-chip" aria-selected="false">Keywords</button>
+            <button type="button" data-filter="links" class="filter-chip" aria-selected="false">Links &amp; authority</button>
+            <button type="button" data-filter="health" class="filter-chip" aria-selected="false">Site health &amp; reports</button>
+            <button type="button" data-filter="content" class="filter-chip" aria-selected="false">Content &amp; on-page</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TOOL GROUPS (Static UI Directory — unbuilt tool detail pages are not linked) -->
+      <section class="container tools-directory-section" aria-label="SEO tool directory">
+        <div id="no-tool-match" class="empty-search-box is-hidden">
+          <p class="t-body-lg">
+            No tool called that yet. <a href="#final-cta" class="link-underline">Tell us what you need</a>
+          </p>
+        </div>
+
+        <!-- Group 1: Keywords -->
+        <div id="cat-keywords" class="tool-group" data-category="keywords">
+          <div class="tool-group-header">
+            <h2 class="t-label-sm" style="color: var(--ink-muted);">01 / Keywords</h2>
+            <span class="t-mono-sm" style="color: var(--ink-muted);">3 tools</span>
+          </div>
+
+          <div class="tool-cards-grid">
+            <article class="tool-card" data-name="keyword suggest tool seed word long-tail">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-01</span>
+                <h3 class="t-headline-sm">Keyword Suggest Tool</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Turn a seed word into long-tail ideas people really search.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="near me keyword tool local intent city">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-02</span>
+                <h3 class="t-headline-sm">Near Me Keyword Tool</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Find local-intent and 'near me' phrases for your service and city.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="keyword density checker word frequency">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-03</span>
+                <h3 class="t-headline-sm">Keyword Density Checker</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">See how often each word appears on a page so you don't overdo it.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Group 2: Links & authority -->
+        <div id="cat-links" class="tool-group" data-category="links">
+          <div class="tool-group-header">
+            <h2 class="t-label-sm" style="color: var(--ink-muted);">02 / Links &amp; authority</h2>
+            <span class="t-mono-sm" style="color: var(--ink-muted);">3 tools</span>
+          </div>
+
+          <div class="tool-cards-grid">
+            <article class="tool-card" data-name="dofollow nofollow checker links authority">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-04</span>
+                <h3 class="t-headline-sm">Dofollow &amp; Nofollow Checker</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Tell which links on a page pass authority and which don't.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="backlink quality checker weak risky links">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-05</span>
+                <h3 class="t-headline-sm">Backlink Quality Checker</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Spot weak or risky links pointing at your site.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="da pa spam score checker domain authority page authority">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-06</span>
+                <h3 class="t-headline-sm">DA, PA &amp; Spam Score Checker</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Domain authority, page authority and spam score in one lookup.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Group 3: Site health & reports -->
+        <div id="cat-health" class="tool-group" data-category="health">
+          <div class="tool-group-header">
+            <h2 class="t-label-sm" style="color: var(--ink-muted);">03 / Site health &amp; reports</h2>
+            <span class="t-mono-sm" style="color: var(--ink-muted);">3 tools</span>
+          </div>
+
+          <div class="tool-cards-grid">
+            <article class="tool-card" data-name="page speed checker load score lcp">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-07</span>
+                <h3 class="t-headline-sm">Page Speed Checker</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Load score plus the fixes that matter most.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="domain age checker registered">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-08</span>
+                <h3 class="t-headline-sm">Domain Age Checker</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">How old a domain is and when it was registered.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="seo report generator full audit domain">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-09</span>
+                <h3 class="t-headline-sm">SEO Report Generator</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">A one-page report for any domain, ready to share.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Group 4: Content & on-page -->
+        <div id="cat-content" class="tool-group" data-category="content">
+          <div class="tool-group-header">
+            <h2 class="t-label-sm" style="color: var(--ink-muted);">04 / Content &amp; on-page</h2>
+            <span class="t-mono-sm" style="color: var(--ink-muted);">3 tools</span>
+          </div>
+
+          <div class="tool-cards-grid">
+            <article class="tool-card" data-name="word count tool characters sentences reading time">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-10</span>
+                <h3 class="t-headline-sm">Word Count Tool</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Words, characters, sentences and reading time.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="meta tag generator title description preview">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-11</span>
+                <h3 class="t-headline-sm">Meta Tag Generator</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Write title and description tags and preview them.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+
+            <article class="tool-card" data-name="seo content grader readability structure draft">
+              <div class="tool-card-top">
+                <span class="t-mono-sm tabular" style="color: var(--ink-muted);">T-12</span>
+                <h3 class="t-headline-sm">SEO Content Grader</h3>
+                <p class="t-body-md" style="color: var(--ink-85);">Score a draft for readability, keyword use and structure.</p>
+              </div>
+              <div class="tool-card-bottom">
+                <span class="static-label">Open tool <span aria-hidden="true">→</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FULL REPORT BAND -->
+      <section id="full-report" class="full-report-band">
+        <div class="container full-report-grid">
+          <div class="full-report-copy">
+            <span class="t-label-sm" style="color: var(--ink-muted);">NOT SURE WHERE TO START?</span>
+            <h2 class="t-headline-md">Run the full report on your domain.</h2>
+          </div>
+
+          <div class="full-report-form-col">
+            <form class="full-report-form" data-static-form="true">
+              <input name="domain" type="text" aria-label="Domain for full report" placeholder="yoursite.com" class="field-input">
+              <button type="submit" class="btn-primary" style="min-height: 48px;">Generate report</button>
+            </form>
+            <span class="t-mono-sm" style="color: var(--ink-muted);">Uses the SEO Report Generator</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GUIDES ROW -->
+      <section class="container guides-section">
+        <div class="asymmetric-split">
+          <div class="split-left-4">
+            <h2 class="t-headline-md">Understand your results</h2>
+          </div>
+
+          <div class="split-right-8">
+            <ul class="guides-list">
+              <li>
+                <a href="blog-detail.html" class="guide-row">
+                  <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span class="t-title-lg" style="font-family: var(--font-display); font-weight: 800;">Domain Authority vs Page Authority</span>
+                    <span class="t-body-md" style="color: var(--ink-85);">When to compare root-domain strength and when a single URL metric matters more.</span>
+                  </div>
+                  <span aria-hidden="true" class="t-mono-md">→</span>
+                </a>
+              </li>
+              <li>
+                <div class="guide-row">
+                  <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span class="t-title-lg" style="font-family: var(--font-display); font-weight: 800;">Dofollow vs nofollow: what actually matters</span>
+                    <span class="t-body-md" style="color: var(--ink-85);">Why a natural link profile includes both, and how to read referral traffic alongside rel tags.</span>
+                  </div>
+                  <span aria-hidden="true" class="t-mono-md" style="color: var(--ink-muted);">→</span>
+                </div>
+              </li>
+              <li>
+                <div class="guide-row">
+                  <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span class="t-title-lg" style="font-family: var(--font-display); font-weight: 800;">How to read a page speed score</span>
+                    <span class="t-body-md" style="color: var(--ink-85);">Which Core Web Vitals affect rankings and which lab warnings you can safely ignore.</span>
+                  </div>
+                  <span aria-hidden="true" class="t-mono-md" style="color: var(--ink-muted);">→</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAQ -->
+      <section class="container tools-faq-section">
+        <div class="asymmetric-split tools-faq-inner">
+          <div class="split-left-4">
+            <h2 class="t-headline-md">Common questions</h2>
+          </div>
+
+          <div class="split-right-8 ledger-accordion">
+            <details open class="ledger-faq-item">
+              <summary class="ledger-faq-summary">
+                <span>Are the tools really free?</span>
+                <span class="ledger-faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="t-body-md ledger-faq-body">
+                Yes. All twelve tools are free to use with no paywalls or trial timers. We built them for our own client audits and keep them open for business owners and marketers.
+              </p>
+            </details>
+
+            <details class="ledger-faq-item">
+              <summary class="ledger-faq-summary">
+                <span>Do I need an account?</span>
+                <span class="ledger-faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="t-body-md ledger-faq-body">
+                No. Enter a domain, keyword, or draft and see your results immediately without creating a login or verifying an email address.
+              </p>
+            </details>
+
+            <details class="ledger-faq-item">
+              <summary class="ledger-faq-summary">
+                <span>How accurate are DA and PA?</span>
+                <span class="ledger-faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="t-body-md ledger-faq-body">
+                They are third-party estimates, useful for comparing sites side by side, not a Google ranking factor. Use them to spot relative link strength rather than treating any single number as a target.
+              </p>
+            </details>
+
+            <details class="ledger-faq-item">
+              <summary class="ledger-faq-summary">
+                <span>Do you store the domains I check?</span>
+                <span class="ledger-faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="t-body-md ledger-faq-body">
+                No. Lookups run on demand and are not saved to a public history or shared with third-party brokers.
+              </p>
+            </details>
+
+            <details class="ledger-faq-item">
+              <summary class="ledger-faq-summary">
+                <span>Can you do this for me?</span>
+                <span class="ledger-faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="t-body-md ledger-faq-body">
+                Yes. If you want a senior practitioner to review your site and fix what the tools surface, <a href="services.html#final-cta" class="link-underline">reach out through Contact</a> for a manual audit.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. CTA BAND (moss) + FOOTER -->
+    <section id="final-cta" class="band-moss">
+      <div class="container cta-block">
+        <h2 class="t-headline-lg" style="color: var(--paper);">
+          Tools show the problem. We fix it.
+        </h2>
+        <a href="services.html#final-cta" class="btn-primary">Get a free SEO audit</a>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-grid">
+            <div class="footer-brand-col">
+              <a href="index.html" class="brand-mark" aria-label="Rankeminence home">
+                <span class="brand-swatch" aria-hidden="true"></span>
+                <span class="brand-name" style="color: var(--paper);">Rankeminence</span>
+              </a>
+              <p class="t-body-sm footer-tagline">
+                SEO services and free SEO tools. Rankings that earn their place.
+              </p>
+
+              <form class="footer-sub-form" data-static-form="true">
+                <input id="footer-email" type="email" aria-label="Get SEO tips" placeholder="Get SEO tips" class="field-input">
+                <button type="submit" class="btn-primary">Subscribe</button>
+              </form>
+
+              <div class="footer-socials" aria-label="Social links">
+                <span class="footer-social-item" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"></rect><line x1="8" y1="11" x2="8" y2="16"></line><line x1="8" y1="8" x2="8" y2="8.01"></line><path d="M12 16v-5"></path><path d="M16 16v-3a2 2 0 0 0-4 0"></path></svg>
+                </span>
+                <span class="footer-social-item" aria-label="X">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg>
+                </span>
+                <span class="footer-social-item" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"></path></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="footer-cols-wrap">
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Services</h3>
+                <ul class="footer-link-list">
+                  <li><a href="services.html#service-seo" class="footer-link">Search Engine Optimization</a></li>
+                  <li><a href="services.html#service-links" class="footer-link">Link Building</a></li>
+                  <li><a href="services.html#service-content" class="footer-link">SEO Content Writing</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Free tools</h3>
+                <ul class="footer-link-list">
+                  <li><a href="#cat-keywords" class="footer-link">Keyword Suggest</a></li>
+                  <li><a href="#cat-links" class="footer-link">Backlink Quality Checker</a></li>
+                  <li><a href="#cat-health" class="footer-link">Page Speed Checker</a></li>
+                  <li><a href="#cat-links" class="footer-link">DA PA SS Checker</a></li>
+                  <li><a href="#cat-health" class="footer-link">Domain Age Checker</a></li>
+                  <li><a href="tools.html" class="footer-link">All tools</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Company</h3>
+                <ul class="footer-link-list">
+                  <li><a href="index.html#process" class="footer-link">About us</a></li>
+                  <li><a href="index.html#case-studies" class="footer-link">Portfolio</a></li>
+                  <li><a href="blog.html" class="footer-link">Blog</a></li>
+                  <li><a href="#final-cta" class="footer-link">Contact</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Contact</h3>
+                <ul class="footer-link-list">
+                  <li><a href="mailto:hello@rankeminence.com" class="footer-link" style="overflow-wrap: anywhere;">hello@rankeminence.com</a></li>
+                  <li><a href="services.html#final-cta" class="footer-link">Free SEO audit</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span class="t-mono-sm footer-copy">(c) 2026 Rankeminence. All rights reserved.</span>
+            <span class="footer-legal-static">Privacy Policy</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

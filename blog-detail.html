@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Authority explained — Rankeminence Blog</title>
+  <meta name="description" content="A plain-English look at what a DA score actually tells you, why Google never reads it, and how to use it without chasing the wrong numbers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="page-shell">
+    <!-- HEADER & NAV -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark" aria-label="Rankeminence home">
+          <span class="brand-swatch" aria-hidden="true"></span>
+          <span class="brand-name">Rankeminence</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="primary-nav-list">
+            <li><a href="index.html" class="primary-nav-link">Home</a></li>
+            <li><a href="services.html" class="primary-nav-link">Services</a></li>
+            <li><a href="index.html#case-studies" class="primary-nav-link">Portfolio</a></li>
+            <li><a href="blog.html" aria-current="page" class="primary-nav-link">Blog</a></li>
+            <li><a href="tools.html" class="primary-nav-link">Tools</a></li>
+            <li><a href="index.html#process" class="primary-nav-link">About</a></li>
+            <li><a href="#final-cta" class="primary-nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="services.html#final-cta" class="btn-primary header-cta">Free SEO audit</a>
+          <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav-drawer" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+          <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+          <li><a href="index.html#case-studies" class="mobile-nav-link">Portfolio</a></li>
+          <li><a href="blog.html" aria-current="page" class="mobile-nav-link">Blog</a></li>
+          <li><a href="tools.html" class="mobile-nav-link">Tools</a></li>
+          <li><a href="index.html#process" class="mobile-nav-link">About</a></li>
+          <li><a href="#final-cta" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- 1. READING PROGRESS -->
+    <div class="reading-progress-track" aria-hidden="true">
+      <div id="reading-progress" class="reading-progress-fill"></div>
+    </div>
+
+    <main id="main-content" class="page-main">
+
+      <!-- 2. ARTICLE HEADER (7/5 Editorial Split) -->
+      <header class="container article-header">
+        <div class="article-header-grid">
+          <div class="article-header-copy">
+            <div class="article-breadcrumb-row">
+              <span class="t-mono-sm" style="color: var(--ink-muted);">
+                <a href="index.html" style="text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px;">Home</a> / <a href="blog.html" style="text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px;">Blog</a> / SEO
+              </span>
+              <span class="t-mono-sm" style="text-transform: uppercase; color: var(--vermilion-dark);">SEO</span>
+            </div>
+
+            <h1 class="article-header-title">
+              Domain Authority explained: what it measures and what it ignores
+            </h1>
+
+            <p class="t-title-lg" style="color: var(--ink-90); text-wrap: pretty; font-weight: 400;">
+              A plain-English look at what a DA score actually tells you, why Google never reads it, and how to use it without chasing the wrong numbers.
+            </p>
+
+            <div class="article-meta-bar">
+              <span class="t-mono-sm tabular" style="color: var(--ink-muted);">
+                By the Rankeminence team / Published Dec 02, 2026 / Updated Dec 04, 2026 / 7 min read
+              </span>
+            </div>
+          </div>
+
+          <figure class="article-hero-figure">
+            <div class="blog-media-frame blog-media-frame--3x2">
+              <img src="assets/images/notebook-domain-list.jpg" alt="Open notebook with handwritten domain list beside a laptop on a wooden studio desk">
+            </div>
+            <figcaption class="t-mono-sm" style="color: var(--ink-muted);">
+              Fig. 1: Comparing sites by DA, on paper
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <!-- MOBILE COLLAPSIBLE CONTENTS -->
+      <div class="container article-mobile-toc">
+        <details class="ledger-accordion" style="padding-block: 8px;">
+          <summary class="ledger-faq-summary t-label-sm" style="font-family: var(--font-mono); font-size: 12px;">
+            <span>Contents</span>
+            <span class="ledger-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <ul style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px; padding-bottom: 4px;">
+            <li><a href="#short-answer" class="toc-link t-mono-sm is-active" style="display: inline-flex; align-items: center; min-height: 44px;">Short answer</a></li>
+            <li><a href="#what-it-measures" class="toc-link t-mono-sm" style="display: inline-flex; align-items: center; min-height: 44px;">What DA measures</a></li>
+            <li><a href="#what-it-ignores" class="toc-link t-mono-sm" style="display: inline-flex; align-items: center; min-height: 44px;">What it ignores</a></li>
+            <li><a href="#how-to-use-it" class="toc-link t-mono-sm" style="display: inline-flex; align-items: center; min-height: 44px;">How to use it</a></li>
+            <li><a href="#check-your-site" class="toc-link t-mono-sm" style="display: inline-flex; align-items: center; min-height: 44px;">Check your own site</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- 3-7. ARTICLE GRID -->
+      <article class="container article-layout-section">
+        <div class="article-layout-grid">
+
+          <!-- Left 3 cols: sticky CONTENTS -->
+          <aside class="article-toc-sidebar">
+            <nav aria-label="Table of contents" class="article-toc-nav">
+              <span class="t-label-sm article-toc-heading">CONTENTS</span>
+              <ul class="article-toc-list">
+                <li><a href="#short-answer" class="toc-link t-mono-sm is-active" data-target="short-answer">Short answer</a></li>
+                <li><a href="#what-it-measures" class="toc-link t-mono-sm" data-target="what-it-measures">What DA measures</a></li>
+                <li><a href="#what-it-ignores" class="toc-link t-mono-sm" data-target="what-it-ignores">What it ignores</a></li>
+                <li><a href="#how-to-use-it" class="toc-link t-mono-sm" data-target="how-to-use-it">How to use it</a></li>
+                <li><a href="#check-your-site" class="toc-link t-mono-sm" data-target="check-your-site">Check your own site</a></li>
+              </ul>
+            </nav>
+          </aside>
+
+          <!-- Body stream -->
+          <div class="article-body-stream">
+
+            <!-- 4. SHORT ANSWER -->
+            <div id="short-answer" class="toc-section article-row-paired">
+              <div class="article-col-6">
+                <div class="short-answer-box">
+                  <span class="t-label-sm" style="color: var(--ink-muted);">SHORT ANSWER</span>
+                  <p class="t-body-lg article-prose">
+                    Domain Authority is a score from 1 to 100 made by Moz that estimates how likely a site is to rank, based mostly on its backlinks. <mark class="mark-highlight">It is not a Google ranking factor.</mark> Use it to compare sites, never as a goal.
+                  </p>
+                </div>
+              </div>
+              <div class="article-col-3-margin">
+                <div class="margin-note">
+                  <span class="t-mono-sm">Moz made DA. Google does not use it.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5a. What DA actually measures -->
+            <section id="what-it-measures" class="toc-section article-row-paired" style="padding-top: 32px;">
+              <div class="article-col-6">
+                <h2 class="t-headline-md">What DA actually measures</h2>
+                <p class="t-body-lg article-prose">
+                  Moz calculates Domain Authority by looking at the number of unique domains linking to your site and the estimated strength of those referring domains. A link from an established trade journal carries more weight than fifty links from thin directories.
+                </p>
+                <p class="t-body-lg article-prose">
+                  The score runs on a logarithmic scale from 1 to 100. Moving from DA 15 to DA 25 is realistic for a growing local business within a few months of clean outreach. Moving from DA 65 to DA 75 takes years of editorial citations and press.
+                </p>
+              </div>
+            </section>
+
+            <!-- 5b. What it ignores + Table -->
+            <section id="what-it-ignores" class="toc-section article-row-paired" style="padding-top: 32px;">
+              <div class="article-col-6" style="gap: 24px;">
+                <h2 class="t-headline-md">What it ignores</h2>
+                <p class="t-body-lg article-prose">
+                  Because DA is built from link-graph data alone, it cannot see whether a page actually deserves to rank for a given query. In practice, it leaves out four things that decide whether organic traffic turns into revenue:
+                </p>
+
+                <ul class="article-bullets">
+                  <li>
+                    <span class="article-bullet-square" aria-hidden="true"></span>
+                    <span class="t-body-lg article-prose"><strong>Content quality</strong> — whether the page answers the reader's question clearly or pads out word count.</span>
+                  </li>
+                  <li>
+                    <span class="article-bullet-square" aria-hidden="true"></span>
+                    <span class="t-body-lg article-prose"><strong>Search intent</strong> — a DA 70 homepage rarely outranks a DA 25 comparison guide when the searcher wants a specific breakdown.</span>
+                  </li>
+                  <li>
+                    <span class="article-bullet-square" aria-hidden="true"></span>
+                    <span class="t-body-lg article-prose"><strong>Page speed</strong> — slow mobile rendering and layout shifts cost clicks even on strong domains.</span>
+                  </li>
+                  <li>
+                    <span class="article-bullet-square" aria-hidden="true"></span>
+                    <span class="t-body-lg article-prose"><strong>Whether the site converts</strong> — traffic without clear calls to action or phone numbers leaves leads on the table.</span>
+                  </li>
+                </ul>
+
+                <div class="article-table-wrap">
+                  <table class="ledger-table t-mono-sm">
+                    <thead>
+                      <tr>
+                        <th style="padding-left: 0; color: var(--ink-muted); text-transform: uppercase;">Score</th>
+                        <th style="color: var(--ink-muted); text-transform: uppercase;">What it usually means</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="tabular" style="padding-left: 0;">1 to 20</td>
+                        <td style="color: var(--ink-90);">New site or local business with few referring domains.</td>
+                      </tr>
+                      <tr>
+                        <td class="tabular" style="padding-left: 0;">21 to 40</td>
+                        <td style="color: var(--ink-90);">Established regional company or niche B2B product.</td>
+                      </tr>
+                      <tr>
+                        <td class="tabular" style="padding-left: 0;">41 to 60</td>
+                        <td style="color: var(--ink-90);">Competitive national brand, trade publication, or SaaS leader.</td>
+                      </tr>
+                      <tr>
+                        <td class="tabular" style="padding-left: 0;">61 and above</td>
+                        <td style="color: var(--ink-90);">Major media outlet, university, or household-name platform.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="article-col-3-margin article-col-3-margin--mid">
+                <div class="margin-note">
+                  <span class="t-mono-sm">Estimates differ between tools. Pick one and stay consistent.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Inline mid-article image -->
+            <div class="article-row-paired">
+              <figure class="article-col-6" style="gap: 4px;">
+                <div class="blog-media-frame blog-media-frame--3x2">
+                  <img src="assets/images/audit-sheets-ruler.jpg" alt="Printed SEO audit sheets, brass ruler, and red pencil on a wooden desk">
+                </div>
+                <figcaption class="t-mono-sm" style="color: var(--ink-muted);">
+                  Fig. 2: Reviewing backlink quality alongside page-level technical notes
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- 5c. How to use it -->
+            <section id="how-to-use-it" class="toc-section article-row-paired" style="padding-top: 32px;">
+              <div class="article-col-6" style="gap: 24px;">
+                <h2 class="t-headline-md">How to use it without fooling yourself</h2>
+                <p class="t-body-lg article-prose">
+                  The most reliable way to use Domain Authority is as a benchmark against the three or four businesses sitting above you in local or national search results. If they sit at DA 34 and you sit at DA 19, you know link authority is part of the gap.
+                </p>
+
+                <blockquote class="t-headline-sm article-blockquote">
+                  “Compare it against your competitors, not against 100.”
+                </blockquote>
+
+                <p class="t-body-lg article-prose">
+                  Pair that check with a quick look at spam score and <a href="tools.html#cat-links" style="color: var(--vermilion-dark); text-decoration: underline; text-underline-offset: 4px;">dofollow link ratios</a>. A site with DA 45 built on forum spam will lose rankings faster than a clean DA 28 site with real editorial citations.
+                </p>
+              </div>
+
+              <div class="article-col-3-margin article-col-3-margin--low">
+                <div class="margin-note">
+                  <span class="t-mono-sm">Check this monthly, not daily.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 6. IN-ARTICLE TOOL CALLOUT -->
+            <div class="article-row-paired" style="padding-top: 16px;">
+              <div class="article-col-6">
+                <div class="inline-tool-callout">
+                  <span class="t-label-sm" style="color: var(--ink-muted);">TRY IT</span>
+                  <h2 class="t-headline-sm">Check your own DA, PA and spam score.</h2>
+
+                  <form class="inline-tool-form" data-static-form="true">
+                    <input name="domain" type="text" aria-label="Enter domain to check DA, PA and spam score" placeholder="yoursite.com" class="field-input">
+                    <button type="submit" class="btn-primary">Run the check</button>
+                  </form>
+
+                  <span class="t-mono-sm" style="color: var(--ink-muted);">Uses the free DA PA &amp; Spam Score Checker</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. LAST SECTION -->
+            <section id="check-your-site" class="toc-section article-row-paired" style="padding-top: 16px;">
+              <div class="article-col-6">
+                <h2 class="t-headline-md">Check your own site</h2>
+                <p class="t-body-lg article-prose">
+                  Run your domain and your closest two competitors through the <a href="tools.html#cat-links" style="color: var(--vermilion-dark); text-decoration: underline; text-underline-offset: 4px;">free DA, PA &amp; Spam Score Checker</a> above. If you see a clear authority gap—or pages that need technical cleanup before links will stick—take a look at our <a href="services.html" style="color: var(--vermilion-dark); text-decoration: underline; text-underline-offset: 4px;">SEO and link building services</a>.
+                </p>
+              </div>
+            </section>
+
+            <!-- 8. END OF ARTICLE -->
+            <div class="article-row-paired" style="padding-top: 24px;">
+              <div class="article-col-6" style="gap: 24px;">
+                <div class="article-author-box">
+                  <span class="author-monogram t-mono-md" aria-hidden="true">R</span>
+                  <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span class="t-title-md" style="font-family: var(--font-display); font-weight: 800;">Rankeminence Editorial · SEO practitioners</span>
+                    <span class="t-body-sm" style="color: var(--ink-85);">Field notes from technical audits, link outreach, and content work across 120+ client sites.</span>
+                  </div>
+                </div>
+
+                <div class="article-share-row t-mono-sm">
+                  <span>Share:</span>
+                  <span style="color: var(--ink);">Copy link</span>
+                  <span aria-hidden="true">/</span>
+                  <span style="color: var(--ink);">LinkedIn</span>
+                  <span aria-hidden="true">/</span>
+                  <span style="color: var(--ink);">X</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. RELATED ARTICLES (Unbuilt posts — static non-linked cards) -->
+      <section class="container related-section">
+        <div class="related-inner">
+          <h2 class="t-headline-md">Keep reading</h2>
+
+          <div class="related-grid">
+            <article class="related-post-card">
+              <div class="blog-media-frame blog-media-frame--3x2">
+                <img src="assets/images/laptop-search-results.jpg" alt="Laptop on a wooden desk showing search results">
+              </div>
+              <span class="t-mono-sm" style="text-transform: uppercase; color: var(--vermilion-dark);">SEO</span>
+              <h3 class="t-title-lg" style="font-family: var(--font-display); font-weight: 800;">Why pruning 40% of old blog posts lifts traffic</h3>
+              <span class="t-mono-sm tabular" style="color: var(--ink-muted);">Nov 18, 2026 / 6 min read</span>
+            </article>
+
+            <article class="related-post-card">
+              <div class="blog-media-frame blog-media-frame--3x2">
+                <img src="assets/images/notebook-fountain-pen.jpg" alt="Open notebook with handwritten notes and fountain pen">
+              </div>
+              <span class="t-mono-sm" style="text-transform: uppercase; color: var(--vermilion-dark);">SEO</span>
+              <h3 class="t-title-lg" style="font-family: var(--font-display); font-weight: 800;">How to read a Core Web Vitals report without guessing</h3>
+              <span class="t-mono-sm tabular" style="color: var(--ink-muted);">Nov 09, 2026 / 5 min read</span>
+            </article>
+
+            <article class="related-post-card">
+              <div class="blog-media-frame blog-media-frame--3x2">
+                <img src="assets/images/audit-sheets-ruler.jpg" alt="Printed audit sheets on a wooden studio desk">
+              </div>
+              <span class="t-mono-sm" style="text-transform: uppercase; color: var(--vermilion-dark);">SEO</span>
+              <h3 class="t-title-lg" style="font-family: var(--font-display); font-weight: 800;">Internal linking rules we use on every site audit</h3>
+              <span class="t-mono-sm tabular" style="color: var(--ink-muted);">Oct 28, 2026 / 7 min read</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. CTA BAND (moss) + FOOTER -->
+    <section id="final-cta" class="band-moss">
+      <div class="container cta-block">
+        <h2 class="t-headline-lg" style="color: var(--paper);">
+          Want us to look at your site?
+        </h2>
+        <a href="services.html#final-cta" class="btn-primary">Get a free SEO audit</a>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-grid">
+            <div class="footer-brand-col">
+              <a href="index.html" class="brand-mark" aria-label="Rankeminence home">
+                <span class="brand-swatch" aria-hidden="true"></span>
+                <span class="brand-name" style="color: var(--paper);">Rankeminence</span>
+              </a>
+              <p class="t-body-sm footer-tagline">
+                SEO services and free SEO tools. Rankings that earn their place.
+              </p>
+
+              <form class="footer-sub-form" data-static-form="true">
+                <input id="footer-email" type="email" aria-label="Get SEO tips" placeholder="Get SEO tips" class="field-input">
+                <button type="submit" class="btn-primary">Subscribe</button>
+              </form>
+
+              <div class="footer-socials" aria-label="Social links">
+                <span class="footer-social-item" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"></rect><line x1="8" y1="11" x2="8" y2="16"></line><line x1="8" y1="8" x2="8" y2="8.01"></line><path d="M12 16v-5"></path><path d="M16 16v-3a2 2 0 0 0-4 0"></path></svg>
+                </span>
+                <span class="footer-social-item" aria-label="X">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg>
+                </span>
+                <span class="footer-social-item" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"></path></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="footer-cols-wrap">
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Services</h3>
+                <ul class="footer-link-list">
+                  <li><a href="services.html#service-seo" class="footer-link">Search Engine Optimization</a></li>
+                  <li><a href="services.html#service-links" class="footer-link">Link Building</a></li>
+                  <li><a href="services.html#service-content" class="footer-link">SEO Content Writing</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Free tools</h3>
+                <ul class="footer-link-list">
+                  <li><a href="tools.html#cat-keywords" class="footer-link">Keyword Suggest</a></li>
+                  <li><a href="tools.html#cat-links" class="footer-link">Backlink Quality Checker</a></li>
+                  <li><a href="tools.html#cat-health" class="footer-link">Page Speed Checker</a></li>
+                  <li><a href="tools.html#cat-links" class="footer-link">DA PA SS Checker</a></li>
+                  <li><a href="tools.html#cat-health" class="footer-link">Domain Age Checker</a></li>
+                  <li><a href="tools.html" class="footer-link">All tools</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Company</h3>
+                <ul class="footer-link-list">
+                  <li><a href="index.html#process" class="footer-link">About us</a></li>
+                  <li><a href="index.html#case-studies" class="footer-link">Portfolio</a></li>
+                  <li><a href="blog.html" class="footer-link">Blog</a></li>
+                  <li><a href="#final-cta" class="footer-link">Contact</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h3 class="t-label-sm footer-col-title">Contact</h3>
+                <ul class="footer-link-list">
+                  <li><a href="mailto:hello@rankeminence.com" class="footer-link" style="overflow-wrap: anywhere;">hello@rankeminence.com</a></li>
+                  <li><a href="services.html#final-cta" class="footer-link">Free SEO audit</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span class="t-mono-sm footer-copy">(c) 2026 Rankeminence. All rights reserved.</span>
+            <span class="footer-legal-static">Privacy Policy</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

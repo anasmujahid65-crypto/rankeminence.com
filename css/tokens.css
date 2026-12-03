@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Rankeminence — "The Ledger" Design Tokens
+   Tactile editorial paper system: warm paper, crisp ink rules, vermilion CTA,
+   deep moss footer bands, and highlighter accents.
+   ========================================================================== */
+
+:root {
+  /* Surface & Ink Palette */
+  --paper: #F2ECDF;
+  --paper-darker: #E8E2D5;
+  --paper-slip: #F6F0E3;
+
+  --ink: #17150F;
+  --ink-black: #050505;
+  --ink-soft: #333028;
+  --ink-muted: #49473D;
+  --ink-85: rgba(23, 21, 15, 0.85);
+  --ink-90: rgba(23, 21, 15, 0.90);
+
+  /* Hairline Ledger Rules */
+  --rule: rgba(23, 21, 15, 0.12);
+  --rule-strong: rgba(23, 21, 15, 0.20);
+  --rule-input: rgba(23, 21, 15, 0.25);
+  --rule-hover: rgba(23, 21, 15, 0.35);
+
+  /* Signal & Accent */
+  --vermilion: #D9441F;
+  --vermilion-dark: #B32903;
+  --moss: #2F4A3A;
+  --on-moss: #F2ECDF;
+  --on-moss-85: rgba(242, 236, 223, 0.85);
+  --on-moss-80: rgba(242, 236, 223, 0.80);
+  --on-moss-75: rgba(242, 236, 223, 0.75);
+  --on-moss-70: rgba(242, 236, 223, 0.70);
+  --on-moss-rule: rgba(242, 236, 223, 0.15);
+  --on-moss-input-border: rgba(242, 236, 223, 0.30);
+  --highlighter: #F2C94C;
+  --white: #FFFFFF;
+
+  /* Typography Families */
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing Scale (8-point system) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-section: 96px;
+  --space-section-lg: 128px;
+
+  /* Shapes & Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter-desktop: 32px;
+  --gutter-mobile: 16px;
+
+  /* Elevation (only physical audit/engagement slip uses shadow) */
+  --shadow-slip: 0 12px 28px -8px rgba(23, 21, 15, 0.12), 0 2px 6px rgba(23, 21, 15, 0.06);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 150ms;
+  --dur-hover: 200ms;
+  --dur-settle: 300ms;
+}
