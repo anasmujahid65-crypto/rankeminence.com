@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#F8F4ED"/>
+  <circle cx="600" cy="338" r="245" fill="#FFF0E5" opacity="0.65"/>
+  <!-- Left Publication Node -->
+  <g transform="translate(150 165)">
+    <rect x="8" y="8" width="320" height="290" rx="18" fill="#1B1612"/>
+    <rect width="320" height="290" rx="18" fill="#FFFFFF" stroke="#1B1612" stroke-width="4"/>
+    <rect width="320" height="44" rx="18" fill="#1B1612"/>
+    <rect y="26" width="320" height="18" fill="#1B1612"/>
+    <circle cx="28" cy="22" r="6" fill="#EBE4DC"/>
+    <circle cx="48" cy="22" r="6" fill="#EBE4DC"/>
+    <circle cx="68" cy="22" r="6" fill="#E4570F"/>
+    <rect x="28" y="72" width="160" height="18" rx="6" fill="#1B1612"/>
+    <rect x="28" y="104" width="264" height="72" rx="10" fill="#EBE4DC"/>
+    <rect x="28" y="196" width="240" height="12" rx="6" fill="#EBE4DC"/>
+    <rect x="28" y="220" width="200" height="12" rx="6" fill="#EBE4DC"/>
+    <rect x="28" y="244" width="130" height="12" rx="6" fill="#E4570F"/>
+  </g>
+  <!-- Right Target Site Node -->
+  <g transform="translate(730 195)">
+    <rect x="8" y="8" width="320" height="290" rx="18" fill="#1B1612"/>
+    <rect width="320" height="290" rx="18" fill="#FFFFFF" stroke="#1B1612" stroke-width="4"/>
+    <rect width="320" height="44" rx="18" fill="#EBE4DC"/>
+    <rect y="26" width="320" height="18" fill="#EBE4DC"/>
+    <circle cx="28" cy="22" r="6" fill="#1B1612"/>
+    <circle cx="48" cy="22" r="6" fill="#1B1612"/>
+    <!-- Rising organic traffic wave inside target card -->
+    <path d="M36 225 C84 220, 110 185, 148 165 C186 145, 212 125, 282 78" stroke="#E4570F" stroke-width="8" stroke-linecap="round"/>
+    <path d="M36 225 C84 220, 110 185, 148 165 C186 145, 212 125, 282 78 L282 246 L36 246 Z" fill="#FFF0E5"/>
+    <circle cx="282" cy="78" r="10" fill="#E4570F" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="36" y1="246" x2="286" y2="246" stroke="#1B1612" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Editorial Link Bridge -->
+  <path d="M474 310 C535 310, 540 340, 600 340 C660 340, 665 340, 726 340" stroke="#1B1612" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <circle cx="600" cy="340" r="58" fill="#E4570F"/>
+  <circle cx="600" cy="340" r="66" stroke="#1B1612" stroke-width="3" stroke-dasharray="8 8"/>
+  <path d="M582 350 L574 358 A18 18 0 0 0 600 384 L612 372 A18 18 0 0 0 600 340" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M618 330 L626 322 A18 18 0 0 0 600 296 L588 308 A18 18 0 0 0 600 340" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <!-- Verification Check Pill -->
+  <g transform="translate(514 446)">
+    <rect x="6" y="6" width="172" height="58" rx="29" fill="#1B1612"/>
+    <rect width="172" height="58" rx="29" fill="#FFFFFF" stroke="#1B1612" stroke-width="4"/>
+    <circle cx="34" cy="29" r="15" fill="#E4570F"/>
+    <path d="M27 29 L32 34 L42 24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="62" y="23" width="84" height="12" rx="6" fill="#1B1612"/>
+  </g>
+</svg>

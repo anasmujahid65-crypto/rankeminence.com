@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#F8F4ED"/>
+  <!-- Editorial Magazine Spread -->
+  <g transform="translate(185 108)">
+    <rect x="10" y="10" width="830" height="460" rx="22" fill="#1B1612"/>
+    <rect width="830" height="460" rx="22" fill="#FFFFFF" stroke="#1B1612" stroke-width="4"/>
+    <!-- Spine Divider -->
+    <line x1="415" y1="0" x2="415" y2="460" stroke="#EBE4DC" stroke-width="4"/>
+    <!-- Left Page: Publication Masthead & Feature -->
+    <rect x="44" y="44" width="140" height="14" rx="7" fill="#E4570F"/>
+    <rect x="44" y="76" width="326" height="170" rx="14" fill="#EBE4DC"/>
+    <circle cx="207" cy="161" r="46" fill="#FFFFFF" stroke="#1B1612" stroke-width="4"/>
+    <path d="M190 161 L202 173 L226 149" stroke="#E4570F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="44" y="274" width="310" height="18" rx="8" fill="#1B1612"/>
+    <rect x="44" y="310" width="326" height="12" rx="6" fill="#EBE4DC"/>
+    <rect x="44" y="334" width="290" height="12" rx="6" fill="#EBE4DC"/>
+    <rect x="44" y="358" width="240" height="12" rx="6" fill="#EBE4DC"/>
+    <!-- Right Page: Byline Article -->
+    <circle cx="484" cy="72" r="24" fill="#FFF0E5" stroke="#E4570F" stroke-width="3"/>
+    <rect x="524" y="56" width="180" height="14" rx="7" fill="#1B1612"/>
+    <rect x="524" y="80" width="120" height="10" rx="5" fill="#EBE4DC"/>
+    <rect x="460" y="128" width="326" height="14" rx="7" fill="#EBE4DC"/>
+    <rect x="460" y="154" width="300" height="14" rx="7" fill="#EBE4DC"/>
+    <rect x="460" y="180" width="260" height="14" rx="7" fill="#EBE4DC"/>
+    <rect x="460" y="220" width="326" height="86" rx="14" fill="#FFF0E5" stroke="#E4570F" stroke-width="3"/>
+    <rect x="484" y="246" width="240" height="12" rx="6" fill="#1B1612"/>
+    <rect x="484" y="270" width="160" height="12" rx="6" fill="#E4570F"/>
+    <rect x="460" y="336" width="310" height="14" rx="7" fill="#EBE4DC"/>
+    <rect x="460" y="362" width="275" height="14" rx="7" fill="#EBE4DC"/>
+    <rect x="460" y="388" width="210" height="14" rx="7" fill="#EBE4DC"/>
+  </g>
+  <!-- Editorial Pen Nib Accent -->
+  <g transform="translate(880 410)">
+    <rect x="6" y="6" width="160" height="160" rx="28" fill="#1B1612"/>
+    <rect width="160" height="160" rx="28" fill="#E4570F" stroke="#1B1612" stroke-width="4"/>
+    <path d="M48 112 L62 60 L112 48 L100 98 Z" fill="#FFFFFF" stroke="#1B1612" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="48" y1="112" x2="80" y2="80" stroke="#1B1612" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="83" cy="77" r="6" fill="#E4570F"/>
+  </g>
+</svg>
