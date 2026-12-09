@@ -2297,7 +2297,6 @@ a.card-blog:hover .card-media img {
   overflow-y: auto;
   background: var(--white);
   border: 1px solid var(--orange-border);
-  border-top: 3px solid var(--orange);
   border-radius: 20px;
   padding: 20px;
   box-shadow: var(--shadow-sm);
