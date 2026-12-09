@@ -21,7 +21,7 @@
  */
 
 window.BACKLINK_CONFIG = {
-  whatsappNumber: '',      // OWNER: digits only incl. country code, e.g. 923001234567
+  whatsappNumber: '923272892990', // +92 327 2892990 (digits only incl. country code)
   fallbackEmail: 'hello@rankeminence.com',
   dataVerified: '',        // OWNER: e.g. 'Dec 2026'; hide the "Metrics last verified" line when empty
   turnaround: '',          // OWNER: e.g. '24 to 72 hours'

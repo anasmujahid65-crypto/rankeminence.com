@@ -12,7 +12,7 @@
 
   const CFG = Object.assign(
     {
-      whatsappNumber: '',
+      whatsappNumber: '923272892990',
       fallbackEmail: 'hello@rankeminence.com',
       dataVerified: '',
       turnaround: '',
@@ -168,9 +168,8 @@
     }
 
     const sendBtn = document.getElementById('bl-send-btn');
-    if (sendBtn && !waDigits) {
-      sendBtn.textContent = 'Send order by email';
-      console.warn('BACKLINK_CONFIG.whatsappNumber is empty; order button will fall back to email (' + CFG.fallbackEmail + ').');
+    if (sendBtn) {
+      sendBtn.textContent = 'Buy now';
     }
   };
 
@@ -1746,7 +1745,7 @@
           if (urlWarn) {
             if (waUrl.length > 1900) {
               urlWarn.style.display = 'block';
-              urlWarn.textContent = 'Your order list is long. If WhatsApp trims the message, click "Copy order text" and paste it into the chat.';
+              urlWarn.textContent = 'Your order list is long. Check that every site appears when WhatsApp opens.';
             } else {
               urlWarn.style.display = 'none';
             }
@@ -1755,7 +1754,7 @@
           if (statusBox) {
             statusBox.className = 'form-status success is-visible';
             statusBox.innerHTML =
-              `${win ? 'Order message opened.' : 'Popup was blocked by your browser.'} If WhatsApp did not open, use <strong>Copy order text</strong> or <a href="${esc(waUrl)}" target="_blank" rel="noopener">open WhatsApp link</a>. ` +
+              `${win ? 'WhatsApp order opened.' : 'Popup was blocked by your browser.'} If WhatsApp did not open, <a href="${esc(waUrl)}" target="_blank" rel="noopener">open WhatsApp link</a>. ` +
               `<button type="button" class="bl-reset-link" id="bl-post-clear">Clear cart</button>`;
             const pc = statusBox.querySelector('#bl-post-clear');
             if (pc) {
@@ -1774,7 +1773,7 @@
           if (statusBox) {
             statusBox.className = 'form-status success is-visible';
             statusBox.innerHTML =
-              `Email draft opened for <strong>${esc(CFG.fallbackEmail)}</strong>. You can also use <strong>Copy order text</strong>. ` +
+              `Email draft opened for <strong>${esc(CFG.fallbackEmail)}</strong>. ` +
               `<button type="button" class="bl-reset-link" id="bl-post-clear">Clear cart</button>`;
             const pc = statusBox.querySelector('#bl-post-clear');
             if (pc) {
@@ -1786,18 +1785,6 @@
               });
             }
           }
-        }
-      });
-    }
-
-    const copyBtn = document.getElementById('bl-copy-btn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const order = buildOrderMessage();
-        const ok = await copyText(order.text);
-        if (ok) {
-          copyBtn.textContent = 'Copied';
-          setTimeout(() => { copyBtn.textContent = 'Copy order text'; }, 1600);
         }
       });
     }
