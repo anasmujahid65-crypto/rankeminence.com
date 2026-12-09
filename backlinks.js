@@ -25,7 +25,7 @@
   const SITES = Array.isArray(window.BACKLINK_SITES) ? window.BACKLINK_SITES : [];
   const SITE_MAP = new Map(SITES.map((s) => [s.id, s]));
 
-  const COLS_KEY = 'rankeminence.backlinks.columns.v1';
+  const COLS_KEY = 'rankeminence.backlinks.columns.v2';
   const CART_KEY = 'rankeminence.backlinks.cart.v1';
   const CUST_KEY = 'rankeminence.backlinks.customer.v1';
   const FILTERS_KEY = 'rankeminence.backlinks.filters-open.v1';
@@ -1038,11 +1038,18 @@
       if (!val) return `<span title="Not available">&mdash;</span>`;
       return `<span class="bl-niche-text" title="${esc(val)}">${esc(val)}</span>`;
     }
+    if (key === 'da' || key === 'dr' || key === 'as' || key === 'pa') {
+      if (val === null || val === undefined || val === '') {
+        return `<span title="Not available">&mdash;</span>`;
+      }
+      const cls = key === 'dr' ? 'bl-metric-pill bl-metric-dr' : 'bl-metric-pill';
+      return `<span class="${cls}">${esc(val)}</span>`;
+    }
     if (key === 'traffic') {
       const ft = fmtTraffic(val);
       if (!ft) return `<span title="Not available">&mdash;</span>`;
       const tc = site.trafficCountry ? `<span class="bl-tc-code" title="Top traffic country (OWNER TO CONFIRM)">${esc(site.trafficCountry)}</span>` : '';
-      return `<span title="${Number(val).toLocaleString('en-US')} monthly visits">${esc(ft)}</span>${tc}`;
+      return `<span class="bl-traffic-inline"><span class="bl-traffic-val" title="${Number(val).toLocaleString('en-US')} monthly visits">${esc(ft)}</span>${tc}</span>`;
     }
     if (key === 'linkType') {
       if (!val) return `<span title="Not available">&mdash;</span>`;
