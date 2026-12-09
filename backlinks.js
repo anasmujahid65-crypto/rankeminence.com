@@ -944,12 +944,32 @@
   const colsPopList = document.getElementById('bl-cols-pop-list');
   const hiddenNotice = document.getElementById('bl-hidden-notice');
 
+  const syncSortSelect = () => {
+    const sortEl = document.getElementById('bl-sort');
+    if (!sortEl) return;
+    const prevCustom = sortEl.querySelector('option[data-custom-sort]');
+    if (prevCustom) prevCustom.remove();
+    const hasOpt = Array.from(sortEl.options).some((o) => o.value === state.sort);
+    if (!hasOpt) {
+      const [k, dir] = state.sort.split('-');
+      const col = COLUMNS.find((c) => c.sortKey === k);
+      const label = col ? col.label : k;
+      const isText = ['domain', 'niche', 'country', 'linkType'].includes(k);
+      const dirText = isText ? (dir === 'asc' ? 'A to Z' : 'Z to A') : (dir === 'desc' ? 'high to low' : 'low to high');
+      const opt = document.createElement('option');
+      opt.value = state.sort;
+      opt.textContent = `${label} ${dirText}`;
+      opt.setAttribute('data-custom-sort', 'true');
+      sortEl.appendChild(opt);
+    }
+    sortEl.value = state.sort;
+  };
+
   const checkSortColVisible = () => {
     const [sKey] = state.sort.split('-');
     if (!visibleCols.has(sKey)) {
       state.sort = 'dr-desc';
-      const sortEl = document.getElementById('bl-sort');
-      if (sortEl) sortEl.value = 'dr-desc';
+      syncSortSelect();
     }
   };
 
@@ -1112,8 +1132,7 @@
         else if (sortDir === firstDir) state.sort = `${k}-${secondDir}`;
         else state.sort = 'dr-desc';
         state.page = 1;
-        const sortSel = document.getElementById('bl-sort');
-        if (sortSel) sortSel.value = state.sort;
+        syncSortSelect();
         updateMarketplace();
       });
     });
@@ -1842,10 +1861,11 @@
 
     const sortEl = document.getElementById('bl-sort');
     if (sortEl) {
-      sortEl.value = state.sort;
+      syncSortSelect();
       sortEl.addEventListener('change', () => {
         state.sort = sortEl.value;
         state.page = 1;
+        syncSortSelect();
         updateMarketplace();
       });
     }
