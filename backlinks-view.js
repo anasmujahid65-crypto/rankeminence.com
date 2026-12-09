@@ -1,5 +1,5 @@
 /* Rankeminence — Backlink marketplace
-   Table <-> Cards view switch with a "snap to dust" transition.
+   Table <-> Cards view switch with a fast "snap to dust" transition.
    Drop-in add-on: load AFTER backlinks.js. */
 (() => {
   'use strict';
@@ -11,10 +11,11 @@
   const market = document.getElementById('marketplace');
   if (!tableCard || !tbody || !scroller || !meta || !market) return;
 
-  /* ---------------- Config ---------------- */
+  /* ---------------- Config (fast & smooth) ---------------- */
   const STORE_KEY = 'rk-bl-view';
-  const OUT = { wave: 420, jitter: 140, durMin: 560, durMax: 780 };
-  const IN = { wave: 360, jitter: 120, durMin: 480, durMax: 660 };
+  const OUT = { wave: 210, jitter: 60, durMin: 300, durMax: 430 };
+  const IN = { wave: 190, jitter: 55, durMin: 290, durMax: 400 };
+  const HEIGHT_MS = 380;
   const PALETTE = ['#E4570F', '#BF4308', '#FAD3B6', '#C7B9AA', '#1B1612', '#3B342E', '#FF8C52', '#6B5F55'];
 
   const SITE_LIST = Array.isArray(window.BACKLINK_SITES) ? window.BACKLINK_SITES : [];
@@ -33,6 +34,8 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSmall = () => window.innerWidth < 700;
+  const jump = (top) => window.scrollTo({ top, left: 0, behavior: 'instant' });
   const fmtTraffic = (n) => {
     if (n === null || n === undefined || !Number.isFinite(Number(n))) return '';
     const v = Number(n);
@@ -63,6 +66,7 @@
   let queuedView = null;
   let dirty = true;
   let rafId = 0;
+  let quietUntil = 0; /* no "pop" animation right after a cart click */
   const cardMap = new Map();
 
   /* ---------------- DOM: cards container ---------------- */
@@ -201,7 +205,7 @@
       }
     });
 
-    /* Enrich full metrics from BACKLINK_SITES so hidden table columns still appear on cards */
+    /* Enrich from BACKLINK_SITES so hidden columns (AS, PA, Link type) still render on cards */
     const src = d.siteId ? SITE_BY_ID.get(d.siteId) : null;
     if (src) {
       if (!d.da && src.da !== null && src.da !== undefined) d.da = String(src.da);
@@ -278,7 +282,7 @@
     return (
       '<span class="bl-card-check" aria-hidden="true">' + ICON.check + '</span>' +
       '<div class="bl-card-top">' +
-      `<span class="bl-card-fav"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d.domain)}&amp;sz=64" alt="" width="26" height="26" loading="lazy"><span>${esc(d.domain.charAt(0).toUpperCase())}</span></span>` +
+      `<span class="bl-card-fav"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d.domain)}&amp;sz=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span>${esc(d.domain.charAt(0).toUpperCase())}</span></span>` +
       '<div class="bl-card-id">' +
       `<a class="bl-card-domain" href="${esc(d.url)}" target="_blank" rel="nofollow noopener noreferrer">${esc(d.domain)}${ICON.ext}</a>` +
       (tags ? `<div class="bl-card-tags">${tags}</div>` : '') +
@@ -298,10 +302,14 @@
   const sigOf = (d) =>
     JSON.stringify([d.domain, d.url, d.da, d.dr, d.as, d.pa, d.niche, d.traffic, d.tc, d.country, d.link, d.price, d.badges, d.extras]);
 
+  /* Only touches cart-related bits; never rebuilds the card (no flicker, no re-animation) */
   const applyCartState = (el, d) => {
-    el.classList.toggle('is-in-cart', d.inCart);
     el._row = d.tr;
     el._domain = d.domain;
+    if (el._inCart === d.inCart && el._label === d.btnLabel) return;
+    el._inCart = d.inCart;
+    el._label = d.btnLabel;
+    el.classList.toggle('is-in-cart', d.inCart);
     const t = el.querySelector('.bl-card-btn-text');
     const ico = el.querySelector('.bl-card-btn-ico');
     const btn = el.querySelector('.bl-card-btn');
@@ -316,8 +324,8 @@
     const data = rows.map(parseRow);
     wrap.classList.toggle('bl-cards-empty', data.length === 0);
 
-    const first = new Map();
     const doFlip = !busy && view === 'cards';
+    const first = new Map();
     if (doFlip) cardMap.forEach((el, k) => first.set(k, el.getBoundingClientRect()));
 
     const used = new Set();
@@ -341,6 +349,7 @@
       }
       if (el._sig !== sig) {
         el._sig = sig;
+        el._inCart = undefined;
         el.innerHTML = cardHTML(d);
       }
       applyCartState(el, d);
@@ -354,9 +363,15 @@
       }
     });
 
-    const frag = document.createDocumentFragment();
-    order.forEach(([, el]) => frag.appendChild(el));
-    grid.appendChild(frag);
+    /* Reconcile order with minimal DOM moves so unchanged cards never restart animations or jolt scroll */
+    let ref = grid.firstChild;
+    order.forEach(([, el]) => {
+      if (el === ref) {
+        ref = ref.nextSibling;
+      } else {
+        grid.insertBefore(el, ref);
+      }
+    });
 
     if (doFlip && !reduceMotion()) {
       order.forEach(([k, el]) => {
@@ -368,21 +383,23 @@
         if (Math.abs(dx) + Math.abs(dy) < 2) return;
         el.animate(
           [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
-          { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
         );
       });
     }
-    if (!busy && view === 'cards') {
+
+    if (!busy && view === 'cards' && performance.now() > quietUntil && !reduceMotion()) {
       fresh.forEach((el, i) => {
-        el.style.animationDelay = Math.min(i * 35, 360) + 'ms';
+        el.style.animationDelay = Math.min(i * 28, 240) + 'ms';
         el.classList.add('bl-pop');
         el.addEventListener(
           'animationend',
-          () => {
+          (ev) => {
+            if (ev.target !== el) return;
             el.classList.remove('bl-pop');
             el.style.animationDelay = '';
           },
-          { once: true }
+          { once: false }
         );
       });
     }
@@ -408,6 +425,30 @@
     attributeFilter: ['class']
   });
 
+  /* ---------------- Scroll guard (keeps position after Add to cart) ---------------- */
+  let guardUntil = 0;
+  let guardY = 0;
+  let guardRaf = 0;
+  const stopGuard = () => {
+    guardUntil = 0;
+  };
+  ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach((ev) =>
+    window.addEventListener(ev, stopGuard, { passive: true })
+  );
+  const guardLoop = () => {
+    if (performance.now() > guardUntil) {
+      guardRaf = 0;
+      return;
+    }
+    if (Math.abs(window.scrollY - guardY) > 2) jump(guardY);
+    guardRaf = requestAnimationFrame(guardLoop);
+  };
+  const startGuard = () => {
+    guardY = window.scrollY;
+    guardUntil = performance.now() + 700;
+    if (!guardRaf) guardRaf = requestAnimationFrame(guardLoop);
+  };
+
   /* Card actions: proxy to the real row button so existing cart logic is reused */
   grid.addEventListener('click', (e) => {
     const btn = e.target.closest('.bl-card-btn');
@@ -421,7 +462,10 @@
       );
     }
     const real = row && row.querySelector('.bl-add-btn');
-    if (real) real.click();
+    if (!real) return;
+    quietUntil = performance.now() + 1000;
+    startGuard();
+    real.click();
   });
 
   /* Favicon fallback to letter tile */
@@ -443,10 +487,14 @@
       ? Array.from(scroller.querySelectorAll('th.bl-th, td.bl-td, td.bl-detail-cell'))
       : Array.from(grid.children);
 
+  /* Only animate viewport-visible elements so mobile stays responsive and crisp */
   const plan = (els, container, isCard, wave, jitter) => {
     const cr = container.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const vTop = Math.max(cr.top, 0);
+    const vH = Math.max(Math.min(cr.bottom, vh) - vTop, 1);
+    const narrow = cr.width < 700;
     const out = [];
     els.forEach((el) => {
       const r = el.getBoundingClientRect();
@@ -457,18 +505,20 @@
       const bottom = Math.min(r.bottom, cr.bottom, vh);
       if (right - left < 2 || bottom - top < 2) return;
       const nx = clamp((r.left + r.width / 2 - cr.left) / Math.max(cr.width, 1), 0, 1);
-      const ny = clamp((r.top + r.height / 2 - cr.top) / Math.max(cr.height, 1), 0, 1);
+      const ny = clamp((r.top + r.height / 2 - vTop) / vH, 0, 1);
+      const base = narrow ? ny * wave + nx * wave * 0.2 : nx * wave + ny * 70;
       out.push({
         el,
         isCard,
         cl: { left, top, w: right - left, h: bottom - top },
-        delay: nx * wave + ny * 80 + Math.random() * jitter,
+        delay: base + Math.random() * jitter,
         dur: 0
       });
     });
     return out;
   };
 
+  /* Freeze cell backgrounds so cells carry their own colour while dissolving */
   const prepBackgrounds = (planned) => {
     const els = planned.map((p) => p.el);
     els.forEach((el) => {
@@ -485,51 +535,42 @@
     };
   };
 
+  /* transform + opacity only (locked 60fps GPU composite on desktop & mobile) */
   const animateOut = (planned) => {
-    const useBlur = planned.length <= 36;
+    const m = isSmall() ? 0.55 : 1;
     return planned.map((p) => {
-      const k = p.isCard ? 1.3 : 1;
-      const dx = rnd(36, 140) * k;
+      const k = (p.isCard ? 1.25 : 1) * m;
+      const dx = rnd(36, 130) * k;
       const dy = rnd(-120, 10) * k;
       const rot = rnd(-22, 22);
-      const sc = rnd(0.8, 0.94);
+      const sc = rnd(0.8, 0.95);
       p.dur = rnd(OUT.durMin, OUT.durMax);
-      const f0 = useBlur ? { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', filter: 'blur(0px)' }
-        : { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' };
-      const f1 = useBlur ? { opacity: 0.85, offset: 0.25, transform: `translate3d(${dx * 0.15}px,${dy * 0.15}px,0) rotate(${rot * 0.2}deg) scale(0.99)`, filter: 'blur(0.6px)' }
-        : { opacity: 0.85, offset: 0.25, transform: `translate3d(${dx * 0.15}px,${dy * 0.15}px,0) rotate(${rot * 0.2}deg) scale(0.99)` };
-      const f2 = useBlur ? { opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) rotate(${rot}deg) scale(${sc})`, filter: 'blur(6px)' }
-        : { opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) rotate(${rot}deg) scale(${sc})` };
-      return p.el.animate([f0, f1, f2], {
-        duration: p.dur,
-        delay: p.delay,
-        easing: 'cubic-bezier(0.45, 0.05, 0.75, 0.5)',
-        fill: 'both'
-      });
+      return p.el.animate(
+        [
+          { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' },
+          { opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) rotate(${rot}deg) scale(${sc})` }
+        ],
+        { duration: p.dur, delay: p.delay, easing: 'cubic-bezier(0.4, 0, 0.9, 0.6)', fill: 'both' }
+      );
     });
   };
 
   const animateIn = (planned) => {
-    const useBlur = planned.length <= 36;
+    const m = isSmall() ? 0.55 : 1;
     return planned.map((p) => {
-      const k = p.isCard ? 1.15 : 1;
-      const dx = rnd(36, 120) * k;
+      const k = (p.isCard ? 1.15 : 1) * m;
+      const dx = rnd(34, 115) * k;
       const dy = rnd(-100, 10) * k;
       const rot = rnd(-16, 16);
-      const sc = rnd(0.84, 0.95);
+      const sc = rnd(0.84, 0.96);
       p.dur = rnd(IN.durMin, IN.durMax);
-      const f0 = useBlur ? { opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) rotate(${rot}deg) scale(${sc})`, filter: 'blur(6px)' }
-        : { opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) rotate(${rot}deg) scale(${sc})` };
-      const f1 = useBlur ? { opacity: 0.82, offset: 0.7, transform: `translate3d(${dx * 0.12}px,${dy * 0.12}px,0) rotate(${rot * 0.1}deg) scale(0.995)`, filter: 'blur(0.8px)' }
-        : { opacity: 0.82, offset: 0.7, transform: `translate3d(${dx * 0.12}px,${dy * 0.12}px,0) rotate(${rot * 0.1}deg) scale(0.995)` };
-      const f2 = useBlur ? { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)', filter: 'blur(0px)' }
-        : { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' };
-      return p.el.animate([f0, f1, f2], {
-        duration: p.dur,
-        delay: p.delay,
-        easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
-        fill: 'both'
-      });
+      return p.el.animate(
+        [
+          { opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) rotate(${rot}deg) scale(${sc})` },
+          { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) scale(1)' }
+        ],
+        { duration: p.dur, delay: p.delay, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)', fill: 'both' }
+      );
     });
   };
 
@@ -539,7 +580,8 @@
         resolve();
         return;
       }
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const small = isSmall();
+      const dpr = small ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       const W = window.innerWidth;
       const H = window.innerHeight;
       const cv = document.createElement('canvas');
@@ -554,10 +596,10 @@
       }
       ctx.scale(dpr, dpr);
 
-      const MAX = W < 700 ? 1200 : 2200;
+      const MAX = small ? 520 : 1500;
       const counts = planned.map((p) => {
-        const per = mode === 'out' ? 190 : 280;
-        return clamp(Math.round((p.cl.w * p.cl.h) / per), 3, p.isCard ? 60 : 26);
+        const per = mode === 'out' ? 260 : 340;
+        return clamp(Math.round((p.cl.w * p.cl.h) / per), 3, p.isCard ? 46 : 22);
       });
       const total = counts.reduce((a, b) => a + b, 0);
       const f = total > MAX ? MAX / total : 1;
@@ -569,22 +611,22 @@
           const pt = {
             x: p.cl.left + Math.random() * p.cl.w,
             y: p.cl.top + Math.random() * p.cl.h,
-            size: rnd(1.1, 3.2),
+            size: rnd(1, 3.2),
             color: PALETTE[(Math.random() * PALETTE.length) | 0],
-            round: Math.random() < 0.42,
+            round: Math.random() < 0.4,
             ph: rnd(0, 6.28),
-            amp: rnd(4, 14)
+            amp: rnd(3, 11)
           };
           if (mode === 'out') {
-            pt.delay = p.delay + rnd(0, 200);
-            pt.life = rnd(680, 1180);
-            pt.vx = rnd(65, 220);
-            pt.vy = rnd(-145, 20);
+            pt.delay = p.delay + rnd(0, 90);
+            pt.life = rnd(380, 620);
+            pt.vx = rnd(70, 230);
+            pt.vy = rnd(-150, 20);
           } else {
-            pt.delay = Math.max(0, p.delay - 120 + rnd(0, 150));
-            pt.life = rnd(560, 920);
-            pt.vx = rnd(65, 210);
-            pt.vy = rnd(-135, 10);
+            pt.delay = Math.max(0, p.delay - 110 + rnd(0, 110));
+            pt.life = rnd(360, 560);
+            pt.vx = rnd(70, 220);
+            pt.vy = rnd(-130, 10);
           }
           parts.push(pt);
         }
@@ -593,7 +635,7 @@
       cv.style.cssText = `position:fixed;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:160`;
       document.body.appendChild(cv);
 
-      const end = parts.reduce((m, p) => Math.max(m, p.delay + p.life), 0) + 40;
+      const end = parts.reduce((m, p) => Math.max(m, p.delay + p.life), 0) + 30;
       const start = performance.now();
 
       const frame = (now) => {
@@ -611,14 +653,14 @@
           if (mode === 'out') {
             const sec = lt / 1000;
             x = p.x + p.vx * sec;
-            y = p.y + p.vy * sec + Math.sin(p.ph + sec * 6) * p.amp;
+            y = p.y + p.vy * sec + Math.sin(p.ph + sec * 7) * p.amp;
             a = Math.pow(1 - u, 1.2) * (u < 0.08 ? u / 0.08 : 1);
-            s = p.size * (1 - u * 0.58);
+            s = p.size * (1 - u * 0.6);
           } else {
             const e = 1 - Math.pow(1 - u, 3);
             x = p.x + p.vx * (1 - e);
             y = p.y + p.vy * (1 - e) + Math.sin(p.ph + u * 5) * p.amp * (1 - e);
-            a = (u < 0.7 ? u / 0.7 : (1 - u) / 0.3) * 0.9;
+            a = (u < 0.65 ? u / 0.65 : (1 - u) / 0.35) * 0.9;
           }
           if (a <= 0.01) continue;
           ctx.globalAlpha = a;
@@ -666,6 +708,7 @@
     if (next === view) return;
     busy = true;
     queuedView = null;
+    stopGuard();
     syncToggle(next);
 
     if (reduceMotion()) {
@@ -680,24 +723,28 @@
       const h0 = tableCard.offsetHeight;
       tableCard.style.height = h0 + 'px';
 
-      /* 1) Snap the current view into dust */
+      /* 1) Snap the current view into dust (dust keeps floating as new view swaps in) */
       const fromCards = view === 'cards';
       const outContainer = fromCards ? wrap : scroller;
       const outPlan = plan(collect(view), outContainer, fromCards, OUT.wave, OUT.jitter);
       cleanup.push(prepBackgrounds(outPlan));
       const outAnims = animateOut(outPlan);
-      const outTotal = outPlan.reduce((m, p) => Math.max(m, p.delay + p.dur), 0) + 50;
-      await Promise.all([wait(outTotal), runDust(outPlan, 'out')]);
+      const outTotal = outPlan.reduce((m, p) => Math.max(m, p.delay + p.dur), 0) + 30;
+      runDust(outPlan, 'out');
+      await wait(outTotal);
       outAnims.forEach((a) => a.cancel());
       cleanup.splice(0).forEach((fn) => fn());
 
-      /* 2) Swap views + smoothly resize the card */
+      /* 2) Swap views, keep the list start in sight (important on mobile) */
       applyView(next);
+      const topNow = tableCard.getBoundingClientRect().top;
+      if (topNow < 84) jump(window.scrollY + topNow - 92);
+
       tableCard.style.height = 'auto';
       const h1 = tableCard.offsetHeight;
       tableCard.style.height = h0 + 'px';
       void tableCard.offsetHeight;
-      tableCard.style.transition = 'height 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+      tableCard.style.transition = `height ${HEIGHT_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
       tableCard.style.height = h1 + 'px';
 
       /* 3) Reassemble the new view out of dust */
@@ -705,13 +752,15 @@
       const inContainer = toCards ? wrap : scroller;
       const inPlan = plan(collect(next), inContainer, toCards, IN.wave, IN.jitter);
       cleanup.push(prepBackgrounds(inPlan));
+      if (toCards) grid.classList.add('bl-rings-in');
       const inAnims = animateIn(inPlan);
-      const inTotal = inPlan.reduce((m, p) => Math.max(m, p.delay + p.dur), 0) + 50;
-      await Promise.all([wait(inTotal), runDust(inPlan, 'in')]);
+      const inTotal = inPlan.reduce((m, p) => Math.max(m, p.delay + p.dur), 0) + 30;
+      await Promise.all([wait(Math.max(inTotal, HEIGHT_MS)), runDust(inPlan, 'in')]);
       inAnims.forEach((a) => a.cancel());
       cleanup.splice(0).forEach((fn) => fn());
     } finally {
       cleanup.splice(0).forEach((fn) => fn());
+      grid.classList.remove('bl-rings-in');
       tableCard.style.transition = '';
       tableCard.style.height = '';
       tableCard.classList.remove('bl-switching', 'bl-snapping');

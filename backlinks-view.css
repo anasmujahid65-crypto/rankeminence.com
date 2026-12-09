@@ -39,7 +39,7 @@
   border-radius: 999px;
   background: var(--orange-deep);
   box-shadow: 0 6px 14px -6px rgba(191, 67, 8, 0.7);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bl-view-switch[data-active="cards"] .bl-view-thumb {
@@ -54,6 +54,7 @@
   justify-content: center;
   gap: 7px;
   min-width: 96px;
+  min-height: 40px;
   padding: 8px 16px;
   border: 0;
   border-radius: 999px;
@@ -61,6 +62,8 @@
   color: var(--orange-deep);
   font: 600 14px var(--body);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: color 0.25s ease;
 }
 
@@ -121,6 +124,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
   gap: 18px;
+  overflow-anchor: none;
 }
 
 .bl-card {
@@ -134,13 +138,15 @@
   border-radius: 20px;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.26s ease, background-color 0.22s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
 }
 
-.bl-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--orange-border);
-  box-shadow: var(--shadow-md);
+@media (hover: hover) {
+  .bl-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--orange-border);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .bl-card.is-in-cart {
@@ -148,14 +154,15 @@
   background: linear-gradient(180deg, var(--orange-soft), var(--white) 68%);
 }
 
+/* Only brand-new cards (first load / new filter results) get this */
 .bl-card.bl-pop {
-  animation: blCardPop 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: blCardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes blCardPop {
   from {
     opacity: 0;
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(12px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -176,7 +183,7 @@
   color: var(--white);
   opacity: 0;
   transform: scale(0.4) rotate(-30deg);
-  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bl-card.is-in-cart .bl-card-check {
@@ -323,7 +330,6 @@
   display: grid;
   place-items: center;
   background: conic-gradient(var(--c) calc(var(--p) * 3.6deg), var(--paper-deep) 0);
-  animation: blRing 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 .bl-ring::before {
@@ -343,6 +349,12 @@
 
 .bl-ring--da {
   --c: var(--ink-soft);
+}
+
+/* Ring fill plays only when cards appear (switch / new cards), never on cart clicks */
+.bl-rings-in .bl-ring,
+.bl-card.bl-pop .bl-ring {
+  animation: blRing 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes blRing {
@@ -430,7 +442,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 10px 20px;
   border-radius: 999px;
   border: 2px solid var(--orange-border);
@@ -439,13 +451,17 @@
   font: 600 14.5px var(--body);
   cursor: pointer;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.bl-card-btn:hover {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--white);
+@media (hover: hover) {
+  .bl-card-btn:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--white);
+  }
 }
 
 .bl-card-btn:active {
@@ -462,9 +478,11 @@
   color: var(--white);
 }
 
-.bl-card.is-in-cart .bl-card-btn:hover {
-  background: #9E3505;
-  border-color: #9E3505;
+@media (hover: hover) {
+  .bl-card.is-in-cart .bl-card-btn:hover {
+    background: #9E3505;
+    border-color: #9E3505;
+  }
 }
 
 /* ---------- Responsive ---------- */
@@ -472,19 +490,81 @@
   .bl-view {
     margin-left: 0;
   }
+  /* room for the fixed bottom cart bar so the last card is never hidden */
+  .bl-marketplace {
+    padding-bottom: 120px;
+  }
 }
 
 @media (max-width: 640px) {
-  .bl-cards-wrap {
-    padding: 14px;
+  /* full-width segmented toggle under the result count */
+  .bl-toolbar-meta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
+
+  .bl-view {
+    width: 100%;
+  }
+
+  .bl-view-label {
+    display: none;
+  }
+
+  .bl-view-switch {
+    flex: 1;
+  }
+
+  .bl-view-btn {
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  .bl-cards-wrap {
+    padding: 12px;
+  }
+
   .bl-cards-grid {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .bl-view-btn {
-    min-width: 84px;
-    padding: 8px 12px;
+
+  .bl-card {
+    padding: 16px;
+    gap: 14px;
+    border-radius: 18px;
+  }
+
+  .bl-card-domain {
+    font-size: 15.5px;
+  }
+
+  .bl-card-metrics {
+    padding: 12px 6px;
+    gap: 6px;
+  }
+
+  .bl-ring {
+    width: 54px;
+    height: 54px;
+  }
+
+  .bl-ring span {
+    font-size: 15px;
+  }
+
+  .bl-metric--traffic strong {
+    font-size: 19px;
+  }
+
+  .bl-card-price strong {
+    font-size: 24px;
+  }
+
+  .bl-card-btn {
+    flex: 1;
+    max-width: 190px;
   }
 }
 
@@ -494,8 +574,9 @@
   .bl-view-thumb {
     transition: none !important;
   }
-  .bl-ring,
-  .bl-card.bl-pop {
+  .bl-rings-in .bl-ring,
+  .bl-card.bl-pop,
+  .bl-card.bl-pop .bl-ring {
     animation: none !important;
   }
 }
