@@ -92,11 +92,11 @@
     { key: 'dr', label: 'DR', defaultVisible: true, locked: false, align: 'center', colCls: 'bl-col-metric', sortKey: 'dr', tooltip: 'Ahrefs Domain Rating' },
     { key: 'as', label: 'AS', defaultVisible: false, locked: false, align: 'center', colCls: 'bl-col-metric', sortKey: 'as', tooltip: 'Authority Score (Semrush)' },
     { key: 'pa', label: 'PA', defaultVisible: false, locked: false, align: 'center', colCls: 'bl-col-metric', sortKey: 'pa', tooltip: 'Moz Page Authority' },
-    { key: 'niche', label: 'Niche', defaultVisible: true, locked: false, align: 'left', colCls: 'bl-col-niche', sortKey: 'niche' },
-    { key: 'traffic', label: 'Traffic', defaultVisible: true, locked: false, align: 'right', colCls: 'bl-col-traffic', sortKey: 'traffic', tooltip: 'Estimated organic traffic & top country' },
-    { key: 'country', label: 'Country', defaultVisible: true, locked: false, align: 'left', colCls: 'bl-col-country', sortKey: 'country', tooltip: "Site's primary or target country" },
-    { key: 'linkType', label: 'Link type', defaultVisible: false, locked: false, align: 'left', colCls: 'bl-col-link', sortKey: 'linkType' },
-    { key: 'price', label: 'Price', defaultVisible: true, locked: false, align: 'right', colCls: 'bl-col-price', sortKey: 'price' },
+    { key: 'niche', label: 'Niche', defaultVisible: true, locked: false, align: 'center', colCls: 'bl-col-niche', sortKey: 'niche' },
+    { key: 'traffic', label: 'Traffic', defaultVisible: true, locked: false, align: 'center', colCls: 'bl-col-traffic', sortKey: 'traffic', tooltip: 'Estimated organic traffic & top country' },
+    { key: 'country', label: 'Country', defaultVisible: true, locked: false, align: 'center', colCls: 'bl-col-country', sortKey: 'country', tooltip: "Site's primary or target country" },
+    { key: 'linkType', label: 'Link type', defaultVisible: false, locked: false, align: 'center', colCls: 'bl-col-link', sortKey: 'linkType' },
+    { key: 'price', label: 'Price', defaultVisible: true, locked: false, align: 'center', colCls: 'bl-col-price', sortKey: 'price' },
     { key: 'action', label: '', defaultVisible: true, locked: true, align: 'right', colCls: 'bl-col-action', sortKey: null }
   ];
 
