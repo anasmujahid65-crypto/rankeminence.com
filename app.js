@@ -310,4 +310,61 @@
       }
     });
   }
+
+  /* ---------------------------------------------------------
+     5. Free SEO Tools Directory Filtering & Active Tile (tools.html)
+  --------------------------------------------------------- */
+  const toolsGrid = document.getElementById('tools-grid');
+  const toolFilterBtns = document.querySelectorAll('[data-tool-filter]');
+  const toolsCountEl = document.getElementById('tools-count');
+
+  if (toolsGrid && toolFilterBtns.length) {
+    const tiles = Array.from(toolsGrid.querySelectorAll('[data-tool-cat]'));
+
+    const applyToolFilter = (cat) => {
+      let visible = 0;
+      tiles.forEach((tile) => {
+        const match = cat === 'all' || tile.dataset.toolCat === cat;
+        tile.style.display = match ? '' : 'none';
+        if (match) visible += 1;
+      });
+
+      toolFilterBtns.forEach((btn) => {
+        const active = btn.dataset.toolFilter === cat;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      if (toolsCountEl) {
+        toolsCountEl.textContent = `Showing ${visible} ${visible === 1 ? 'tool' : 'tools'}`;
+      }
+    };
+
+    toolFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.toolFilter || 'all';
+        applyToolFilter(cat);
+        const url = new URL(window.location.href);
+        if (cat === 'all') url.searchParams.delete('category');
+        else url.searchParams.set('category', cat);
+        window.history.replaceState({}, '', url);
+      });
+    });
+
+    tiles.forEach((tile) => {
+      tile.addEventListener('click', () => {
+        tiles.forEach((t) => {
+          const isMe = t === tile;
+          t.classList.toggle('is-selected', isMe);
+          t.setAttribute('aria-pressed', String(isMe));
+        });
+      });
+    });
+
+    const initialToolCat = new URLSearchParams(window.location.search).get('category') || 'all';
+    const validCat = Array.from(toolFilterBtns).some((b) => b.dataset.toolFilter === initialToolCat)
+      ? initialToolCat
+      : 'all';
+    applyToolFilter(validCat);
+  }
 })();
